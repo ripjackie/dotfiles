@@ -44,6 +44,12 @@ map('n', '-', "<CMD>Oil<CR>")
 map({ 'n', 'x', 'o' }, 's', "<Plug>(leap)")
 map('n', 'S', "<Plug>(leap-from-window)")
 
+map('n', '<F5>', function() require('dap').continue() end)
+map('n', '<F6>', function() require('dap').step_over() end)
+map('n', '<F7>', function() require('dap').step_into() end)
+map('n', '<F8>', function() require('dap').step_out() end)
+map('n', '<leader>b', function() require('dap').toggle_breakpoint() end)
+
 local status, builtin = pcall(function() return require("telescope.builtin") end)
 if status then
   map("n", "<leader>ff", builtin.find_files)

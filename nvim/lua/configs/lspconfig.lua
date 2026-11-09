@@ -30,7 +30,23 @@ local lsp_configs = {
     end,
     settings = { Lua = {} }
   },
-  clangd = {}
+  clangd = {
+    cmd = {
+      "clangd",
+      "-j=12",
+      "--clang-tidy",
+      "--all-scopes-completion",
+      "--completion-style=detailed",
+      "--header-insertion-decorators",
+      "--header-insertion=iwyu",
+      "--pch-storage=memory"
+    },
+    on_attach = function(client, bufnr)
+      if client.server_capabilities.inlayHintProvider then
+        vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+      end
+    end
+  }
 }
 
 for server, config in pairs(lsp_configs) do
